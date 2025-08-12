@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Obrigado pelo Presente!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+    user-select: none; /* Bloqueia seleção */
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 100%;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    animation: bounce 2.5s infinite ease-in-out;
+    margin-bottom: 25px;
+  }
+
+  button {
+    background: #fff;
+    color: #2575fc;
+    font-weight: 700;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+    transition: background 0.3s, color 0.3s;
+  }
+
+  button:hover {
+    background: #2575fc;
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(0,123,255,0.7);
+  }
+
+  /* Animações */
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Fundo com partículas simples */
+  .particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-10vh);
+      opacity: 0;
+    }
+  }
+
+  /* Responsividade */
+  @media (max-width: 450px) {
+    .container {
+      padding: 30px 20px;
+      max-width: 90%;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    p {
+      font-size: 1rem;
+    }
+    img {
+      width: 140px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 30px;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <img src="https://i.supaimg.com/1461984f-0833-495e-af50-7c18afead824.jpg" alt="Presente de aniversário" />
+  <h1>Obrigado pelo Presente!</h1>
+  <p>Seu carinho e atenção fizeram meu aniversário muito mais especial.  
+  Agradeço de coração pelo presente e por tornar esse dia inesquecível!</p>
+  <!-- Se quiser, pode adicionar botão abaixo, ativado e acessível -->
+  <!-- <button id="btnClose" aria-label="Fechar página">Fechar</button> -->
+</div>
+
+<script>
+  // Criação de partículas no fundo para animação suave
+  const particlesContainer = document.getElementById('particles');
+  const totalParticles = 30;
+
+  for(let i = 0; i < totalParticles; i++){
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    const size = Math.random() * 8 + 4 + 'px';
+    particle.style.width = size;
+    particle.style.height = size;
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+    particle.style.animationDelay = (Math.random() * 10) + 's';
+    particlesContainer.appendChild(particle);
+  }
+
+  // Bloqueios para evitar cópia e print screen
+
+  // Bloquear clique direito
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Bloquear seleção de texto
+  document.addEventListener('selectstart', e => e.preventDefault());
+
+  // Bloquear teclas de atalho para cópia e print
+  document.addEventListener('keydown', function(e) {
+    // Ctrl + C, X, U, S, P
+    if (e.ctrlKey) {
+      const blockedKeys = [67, 88, 85, 83, 80];
+      if (blockedKeys.includes(e.keyCode)) {
+        e.preventDefault();
+        alert('Esta ação está desabilitada neste site.');
+      }
+    }
+    // Print Screen
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+      e.preventDefault();
+      alert('Print screen está desabilitado neste site.');
+      try {
+        navigator.clipboard.writeText('');
+      } catch {}
+    }
+  });
+</script>
+
+</body>
+</html>

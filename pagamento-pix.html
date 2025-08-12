@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pagamento Pix</title>
+<style>
+  /* Reset básico */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #000;
+    line-height: 1.4;
+    font-size: 16px;
+    min-height: 100vh;
+    position: relative;
+    padding-top: 60px; /* espaço para o header fixo */
+    padding-bottom: 130px; /* espaço para instruções no rodapé */
+    user-select: none; /* bloqueia seleção */
+  }
+  /* Container geral */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  /* Cabeçalho fixo */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    border-bottom: 1px solid #ddd;
+    z-index: 1000;
+  }
+  .back-arrow {
+    font-weight: 700;
+    font-size: 24px;
+    color: #007bff;
+    cursor: pointer;
+    margin-right: 12px;
+    user-select: none;
+    width: 30px;
+    text-align: center;
+  }
+  header h1 {
+    font-weight: 600;
+    font-size: 20px;
+    color: #000;
+  }
+
+  /* Seção Pix centralizada */
+  .pix-section {
+    margin: 20px auto 0 auto;
+    max-width: 360px;
+    padding: 24px 16px;
+    border-bottom: 1px solid #ddd;
+  }
+  .pix-section h2 {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    color: #000;
+  }
+  .pix-logo {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  /* Código Pix */
+  .pix-code-container {
+    margin-bottom: 12px;
+  }
+  .pix-code {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #555;
+    background-color: #f8f8f8;
+    user-select: all; /* Permite seleção só aqui para facilitar copiar */
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .copy-button {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #007bff;
+    border: 1.5px solid #007bff;
+    background: none;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-left: 8px;
+  }
+  .copy-button:hover {
+    background-color: #007bff;
+    color: #fff;
+  }
+
+  /* Instruções fixadas no rodapé */
+  .instructions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #444;
+    max-width: 480px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    z-index: 1000;
+  }
+  .instructions p {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .instructions ol {
+    padding-left: 20px;
+    color: #666;
+  }
+  .instructions ol li {
+    margin-bottom: 10px;
+  }
+  .instructions ol li::marker {
+    color: #bbb;
+  }
+
+  /* Botão OK */
+  .btn-ok {
+    margin-top: 28px;
+    display: block;
+    width: 100%;
+    background-color: #007bff;
+    border: none;
+    padding: 14px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn-ok:active {
+    background-color: #0056b3;
+  }
+
+  /* Responsividade */
+  @media (max-width: 480px) {
+    .pix-section {
+      max-width: 100%;
+      padding: 16px;
+    }
+    .instructions {
+      max-width: 100%;
+      padding: 12px 16px;
+      font-size: 13px;
+    }
+    .copy-button {
+      margin-left: 0;
+      margin-top: 8px;
+      width: 100%;
+      font-size: 14px;
+      padding: 10px 0;
+    }
+    .pix-code {
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="back-arrow" onclick="history.back()" aria-label="Voltar">←</div>
+    <h1>Pagamento</h1>
+  </header>
+
+  <section class="pix-section" aria-labelledby="pixTitle">
+    <h2 id="pixTitle">
+      <img src="https://i.supaimg.com/8daf53d7-437c-4f84-b450-2f3f536ca07b.png" alt="Pix logo" class="pix-logo" />
+      Pix
+    </h2>
+
+    <div class="pix-code-container">
+      <label for="pixCode" style="font-weight:600; font-size:14px; color:#666; display:block; margin-bottom:6px;">Código Pix</label>
+      <input type="text" readonly id="pixCode" class="pix-code" value="00020126360014br.gov.bcb.pix0114+55829990364675204000053039865802BR5925ONILDO BATISTA DOS SANTOS6009Sao Paulo62290525REC689B66636D8130670914566304D225" />
+      <button class="copy-button" onclick="copiarCodigo()" aria-label="Copiar Código Pix">Copiar Código Pix</button>
+    </div>
+  </section>
+
+  <section class="instructions" aria-label="Instruções para pagamento">
+    <p>Por favor siga as instruções</p>
+    <ol>
+      <li>Copie o código Pix acima.</li>
+      <li>Acesse o app do seu banco ou internet banking de preferência.</li>
+      <li>Escolha pagar com o Pix, cole o código e finalize o pagamento.</li>
+      <li>Seu pagamento será aprovado em alguns segundos.</li>
+    </ol>
+    <button class="btn-ok" onclick="window.location.href='presente-agradecimento.html'">Ok</button>
+  </section>
+
+<script>
+  function copiarCodigo() {
+    const input = document.getElementById('pixCode');
+    input.select();
+    input.setSelectionRange(0, 99999); // Para mobile
+
+    try {
+      const sucesso = document.execCommand('copy');
+      if (sucesso) {
+        alert('Código Pix copiado!');
+      } else {
+        alert('Não foi possível copiar o código. Copie manualmente.');
+      }
+    } catch (err) {
+      alert('Erro ao copiar o código.');
+    }
+    window.getSelection().removeAllRanges();
+  }
+
+  // Bloqueios para evitar cópia e print screen
+
+  // Bloquear clique direito
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Bloquear seleção de texto
+  document.addEventListener('selectstart', e => e.preventDefault());
+
+  // Bloquear teclas de atalho para cópia e print
+  document.addEventListener('keydown', function(e) {
+    // Ctrl + C, X, U, S, P
+    if (e.ctrlKey) {
+      const blockedKeys = [67, 88, 85, 83, 80];
+      if (blockedKeys.includes(e.keyCode)) {
+        e.preventDefault();
+        alert('Esta ação está desabilitada neste site.');
+      }
+    }
+    // Print Screen
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+      e.preventDefault();
+      alert('Print screen está desabilitado neste site.');
+      try {
+        navigator.clipboard.writeText('');
+      } catch {}
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pagar com PicPay</title>
+<style>
+  /* Reset básico */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    user-select: none; /* Bloqueia seleção */
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  select, button {
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 10px;
+    max-width: 90%;
+    width: 250px;
+    box-sizing: border-box;
+  }
+
+  button {
+    background-color: #007bff;
+    color: white;
+    margin: 40px auto;
+    border-radius: 10px;
+    width: 200px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    display: block;
+    transition: background-color 0.3s;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  .qrcode {
+    margin-top: 20px;
+  }
+
+  .container {
+    position: relative;
+    display: inline-block;
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .fundo-aniversario {
+    width: 100%;
+    border-radius: 10px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+  }
+
+  .presente {
+    position: absolute;
+    width: 80px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .presente:hover {
+    transform: scale(1.1);
+  }
+
+  .presente1 {
+    top: 20%;
+    left: 15%;
+  }
+
+  .presente2 {
+    top: 40%;
+    right: 15%;
+  }
+
+  .botao {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background-color: #007bff;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+
+  .botao:hover {
+    background-color: #0056b3;
+  }
+
+  /* Responsividade */
+  @media (max-width: 480px) {
+    select, button {
+      width: 100%;
+      max-width: 100%;
+      font-size: 14px;
+      padding: 8px;
+    }
+    body {
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>🎉 Feliz Aniversário, Onildo! 🎁</h1>
+
+  <div class="container">
+    <img src="https://i.supaimg.com/a03b0222-f825-4b1e-a124-c4c0275a4cac.jpg" class="fundo-aniversario" alt="Fundo Aniversário">
+
+    <h1>Fazer o pix</h1>
+    <p>Escolha o valor do presente para Onildo:</p>
+
+    <select id="valor" aria-label="Escolha o valor do presente">
+      <option value="qualquer valor">qualquer valor</option>
+      <option value="5">R$ 5</option>
+      <option value="25">R$ 25</option>
+      <option value="50">R$ 50</option>
+      <option value="100">R$ 100</option>
+      <option value="200">R$ 200</option>
+    </select>
+
+    <button onclick="window.location.href='pagamento-pix.html'">Pagar com PicPay</button>
+
+    <div class="qrcode" id="qrcode-container" aria-live="polite"></div>
+  </div>
+
+<script>
+  let referenciaAtual = null;
+  let valorSelecionado = null;
+
+  async function criarPagamento() {
+    valorSelecionado = document.getElementById('valor').value;
+
+    try {
+      const res = await fetch('http://localhost:3000/api/pagamento', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ valor: valorSelecionado })
+      });
+
+      if(!res.ok) throw new Error('Erro ao criar pagamento');
+
+      const dados = await res.json();
+
+      referenciaAtual = dados.referencia;
+
+      document.getElementById('qrcode-container').innerHTML = `
+        <p><strong>Escaneie o QR Code ou clique no link abaixo:</strong></p>
+        <img src="${dados.qrcode}" width="200" alt="QR Code para pagamento">
+        <p><a href="${dados.link}" target="_blank" rel="noopener noreferrer">💚 Pagar com PicPay</a></p>
+        <button onclick="verificarPagamento()">Verificar Pagamento</button>
+      `;
+    } catch (error) {
+      alert('Erro: ' + error.message);
+    }
+  }
+
+  async function verificarPagamento() {
+    if (!referenciaAtual) return alert("Nenhum pagamento criado.");
+
+    const res = await fetch(`http://localhost:3000/api/status/${referenciaAtual}/${valorSelecionado}`);
+    const dados = await res.json();
+
+    if (dados.pago) {
+      alert("✅ Pagamento confirmado com valor correto!");
+    } else if (dados.status === "valor_incorreto") {
+      alert("⚠️ Pagamento recebido mas com valor incorreto!");
+    } else {
+      alert("⏳ Pagamento ainda não confirmado. Status: " + dados.status);
+    }
+  }
+
+  // Bloqueios para evitar cópia e prints
+
+  // Bloquear clique direito
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Bloquear seleção de texto
+  document.addEventListener('selectstart', e => e.preventDefault());
+
+  // Bloquear teclas de atalho para cópia e print
+  document.addEventListener('keydown', function(e) {
+    // Ctrl + C, X, U, S, P
+    if (e.ctrlKey) {
+      const blockedKeys = [67, 88, 85, 83, 80];
+      if (blockedKeys.includes(e.keyCode)) {
+        e.preventDefault();
+        alert('Esta ação está desabilitada neste site.');
+      }
+    }
+    // Print Screen
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+      e.preventDefault();
+      alert('Print screen está desabilitado neste site.');
+      // Opcional: Limpar a área de transferência do usuário (não garantido)
+      try {
+        navigator.clipboard.writeText('');
+      } catch {}
+    }
+  });
+</script>
+</body>
+</html>
